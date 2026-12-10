@@ -111,7 +111,7 @@ def GetZoomFactor(scaling, level):
     the plain progression is used.
     """
     factor = ZOOM_FACTORS[level]
-    
+
     # adjust only on zoom greater than 100% when no grid is displayed
     if scaling is not None and factor > 1:
         factor = max(int(scaling[0] * factor) / scaling[0],
@@ -1145,7 +1145,7 @@ class Viewer(EditorPanel, DebugViewer):
         properties = self.Controler.GetProjectProperties(self.Debug)
         scaling = properties["scaling"][self.CurrentLanguage]
         self.Scaling = scaling if scaling[0]>0 and scaling[1]>0 else None
-        # filling rectangle with downscaled brush seems to be 
+        # filling rectangle with downscaled brush seems to be
         # extremely CPU hungry (at least on gtk)
         # so we don't display grid on zoom smaller than 100%
         if self.Scaling and self.ViewScale[0] >= 1 and self.ViewScale[1] >= 1:
@@ -1610,7 +1610,7 @@ class Viewer(EditorPanel, DebugViewer):
 
     def PopupForceMenu(self):
         iec_path = self.GetElementIECPath(self.SelectedElement)
-        
+
         if iec_path is None:
             # GetElementIECPath() does not work for variables and coils
             # In such case get the IEC path using the instance path
@@ -1625,16 +1625,16 @@ class Viewer(EditorPanel, DebugViewer):
             menu = wx.Menu(title='')
             iec_type = self.GetDataType(iec_path)
             if iec_type == "BOOL":
-                self.AppendItem(menu, 
-                    _("Force Toggle"), 
+                self.AppendItem(menu,
+                    _("Force Toggle"),
                     self.GetForceVariableMenuFunction(
                         iec_path.upper(), iec_type, not(self.SelectedElement.GetValue()), True))
-                self.AppendItem(menu, 
-                    _("Force True"), 
+                self.AppendItem(menu,
+                    _("Force True"),
                     self.GetForceVariableMenuFunction(
                         iec_path.upper(), iec_type, True, True))
-                self.AppendItem(menu, 
-                    _("Force False"), 
+                self.AppendItem(menu,
+                    _("Force False"),
                     self.GetForceVariableMenuFunction(
                         iec_path.upper(), iec_type, False, True))
             else:

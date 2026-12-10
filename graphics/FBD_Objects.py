@@ -28,6 +28,12 @@ import wx
 from graphics.GraphicCommons import *
 from plcopen.structures import *
 
+#from editors.Viewer import SCROLLBAR_UNIT
+
+SCROLLBAR_UNIT = 10
+
+def round_up_with_step(num, step):
+    return num - (num % step) + (step if num % step != 0 else 0)
 
 # -------------------------------------------------------------------------------
 #                         Function Block Diagram Block
@@ -715,9 +721,13 @@ class FBD_Variable(Graphic_Element, DebugDataConsumer):
 
     # Returns the variable minimum size
     def GetMinSize(self):
-        return self.NameSize[0] + 10, self.NameSize[1] + 10
+        #return self.NameSize[0] + 10, self.NameSize[1] + 10
+        # min_width, min_height
+        min_width = round_up_with_step(self.NameSize[0], SCROLLBAR_UNIT)
+        min_height = round_up_with_step(self.NameSize[1], SCROLLBAR_UNIT*3)
+        return min_width, min_height
 
-    # Set size of the variable to the minimum size
+    # Set size of the variable to the minimum size``
     def SetBestSize(self, scaling):
         if self.Type == INPUT:
             return Graphic_Element.SetBestSize(self, scaling, x_factor=1.)
@@ -780,10 +790,14 @@ class FBD_Variable(Graphic_Element, DebugDataConsumer):
 
         text_pos = (self.Pos.x + (self.Size[0] - name_size[0]) // 2,
                     self.Pos.y + (self.Size[1] - name_size[1]) // 2)
+
         # Draw a rectangle with the variable size
-        dc.DrawRectangle(self.Pos.x, self.Pos.y, self.Size[0] + 1, self.Size[1] + 1)
+        #dc.DrawRectangle(self.Pos.x, self.Pos.y, self.Size[0] + 1, self.Size[1] + 1)
+        dc.DrawRectangle(self.Pos.x, self.Pos.y, self.Size[0], self.Size[1])
+
         # Draw variable name
         dc.DrawText(self.Name, text_pos[0], text_pos[1])
+
         # Draw connectors
         if self.Input:
             self.Input.Draw(dc)
