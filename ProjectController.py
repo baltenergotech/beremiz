@@ -1451,7 +1451,12 @@ class ProjectController(ConfigTreeNode, PLCControler):
                     req['current_version'],
                     req['minimum_version'])
                 if req else "EXT_NO_REQUIREMENT"
-                for _locstr, req in locreqs])
+                for _locstr, req in locreqs]),
+
+            "logic_hook_prototypes": "\n",
+            "logic_bound_calls":     "\n",
+            "logic_active_calls":    "\n"
+
 
         } if not self.BeremizRoot.getDisable_Extensions() else {
 
@@ -1465,6 +1470,7 @@ class ProjectController(ConfigTreeNode, PLCControler):
             "logic_bound_calls":     "\n",
             "logic_active_calls":    "\n"
         }
+        return plc_main_fields
 
     def Generate_plc_main(self):
         """
@@ -2545,7 +2551,7 @@ class ProjectController(ConfigTreeNode, PLCControler):
 
         # purge any non-finished transfer
         # note: this would abort any running transfer with error
-        self._connector.PurgeBlobs()
+        #self._connector.PurgeBlobs()
 
         lib_ext = os.path.splitext(builder.GetBinaryPath())[1]  # e.g. ".so"
 
@@ -2572,6 +2578,7 @@ class ProjectController(ConfigTreeNode, PLCControler):
                 logic_path = builder.GetLogicBinaryPath()
                 logic_blob = self._connector.BlobFromFile(logic_path, logic_MD5)
                 extrafiles.insert(0, (logic_MD5 + lib_ext, logic_blob))
+                #extrafiles.insert(0, (os.path.basename(logic_path), logic_blob))
 
         except IOError as e:
             self.logger.write_error(repr(e))
