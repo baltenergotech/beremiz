@@ -602,15 +602,16 @@ class PouVariablesVirtualTree(treemixin.VirtualTree,
             images_bbx = self.GetItemRightImagesBBox(item)
             r_image_w, _r_image_h = self._imageListRight.GetSize(rightimages[0])
 
-            dc.SetBrush(wx.TRANSPARENT_BRUSH)
+            #dc.SetBrush(wx.TRANSPARENT_BRUSH)
             dc.SetPen(wx.TRANSPARENT_PEN)
 
             dc.DrawRectangle(images_bbx.x, images_bbx.y,
                              images_bbx.width, images_bbx.height)
-            x_pos = images_bbx.x + 4
+            #x_pos = images_bbx.x + 4
+            x_pos = images_bbx.x
             for r_image in rightimages:
                 self._imageListRight.Draw(
-                    r_image, dc, x_pos, images_bbx.y + 4,
+                    r_image, dc, x_pos, images_bbx.y - 4,
                     wx.IMAGELIST_DRAW_TRANSPARENT)
                 x_pos += r_image_w + 4
 

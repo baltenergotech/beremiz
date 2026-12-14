@@ -28,10 +28,6 @@ import wx
 from graphics.GraphicCommons import *
 from plcopen.structures import *
 
-#from editors.Viewer import SCROLLBAR_UNIT
-
-SCROLLBAR_UNIT = 10
-
 def round_up_with_step(num, step):
     return num - (num % step) + (step if num % step != 0 else 0)
 
@@ -723,11 +719,18 @@ class FBD_Variable(Graphic_Element, DebugDataConsumer):
     def GetMinSize(self):
         #return self.NameSize[0] + 10, self.NameSize[1] + 10
         # min_width, min_height
-        min_width = round_up_with_step(self.NameSize[0], SCROLLBAR_UNIT)
-        min_height = round_up_with_step(self.NameSize[1], SCROLLBAR_UNIT*3)
+        scaling = self.Parent.GetScaling()
+        if scaling is not None:
+            swidth, sheight = scaling
+        else:
+            swidth, sheight = 8,8
+        #properties = self.Parent.Controler.GetProjectProperties(self.Parent.Debug)
+        #swidth, sheight = properties["scaling"][self.Parent.CurrentLanguage]
+        min_width = round_up_with_step(self.NameSize[0], swidth*3)
+        min_height = round_up_with_step(self.NameSize[1], sheight*3)
         return min_width, min_height
 
-    # Set size of the variable to the minimum size``
+    # Set size of the variable to the minimum size
     def SetBestSize(self, scaling):
         if self.Type == INPUT:
             return Graphic_Element.SetBestSize(self, scaling, x_factor=1.)
