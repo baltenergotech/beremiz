@@ -1454,8 +1454,8 @@ class ProjectController(ConfigTreeNode, PLCControler):
                 for _locstr, req in locreqs]),
 
             "logic_hook_prototypes": "\n",
-            "logic_bound_calls":     "\n",
-            "logic_active_calls":    "\n"
+            "logic_bound_calls":     "/*---- It’s empty here. ----*/\n",
+            "logic_active_calls":    "/*---- It’s empty here. ----*/\n"
 
 
         } if not self.BeremizRoot.getDisable_Extensions() else {
@@ -1467,8 +1467,8 @@ class ProjectController(ConfigTreeNode, PLCControler):
             "cleanup_calls":    "\n",
             "extensions_requirements": "\n",
             "logic_hook_prototypes": "\n",
-            "logic_bound_calls":     "\n",
-            "logic_active_calls":    "\n"
+            "logic_bound_calls":     "/*---- It’s empty here. ----*/\n",
+            "logic_active_calls":    "/*---- It’s empty here. ----*/\n"
         }
         return plc_main_fields
 
