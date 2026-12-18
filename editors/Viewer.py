@@ -515,7 +515,18 @@ class DebugInstanceName(DebugDataConsumer):
         return wx.Rect(ipw + x, y, vw, vh)
 
     def Draw(self, dc):
+        old_mode = dc.GetBackgroundMode()
+        old_tb = dc.GetTextBackground()
+        old_fg = dc.GetTextForeground()
         scalex, scaley = dc.GetUserScale()
+        w,h = self.Parent.Editor.GetClientSize()
+        if w <= 0 or h <= 0 :
+            return
+
+        # Кисть (заливка) и перо (контур)
+        dc.SetBrush(wx.Brush(wx.Colour(128, 0, 128)))
+        dc.SetPen(wx.Pen(wx.BLACK))
+
         dc.SetUserScale(1, 1)
         x, y = self.Parent.CalcUnscrolledPosition(self.x_offset, self.y_offset)
 
@@ -523,8 +534,15 @@ class DebugInstanceName(DebugDataConsumer):
         if self.ActionState is not None:
             text += " ("
 
+        # NOTE Вывод имени отлаживаемого инстанса
+        dc.SetBackgroundMode(wx.SOLID)
+        dc.SetTextBackground(wx.Colour(128, 0, 128))
+        dc.SetTextForeground(wx.WHITE)      # цвет самих символов
+
+        tw, th = dc.GetTextExtent(text)
+        dc.DrawRectangle(x, y, w, th)  # от левого края до правого
         dc.DrawText(text, x, y)
-        tw, _th = dc.GetTextExtent(text)
+
         if self.ActionState is not None:
 
             text = self.VALUE_TRANSLATION[self.ActionState]
@@ -537,8 +555,13 @@ class DebugInstanceName(DebugDataConsumer):
 
             text = ")"
             dc.DrawText(text, x + tw, y)
+            pass
         dc.SetUserScale(scalex, scaley)
-
+        # возвращаем всё как было
+        dc.SetBackgroundMode(old_mode)
+        dc.SetTextBackground(old_tb)
+        dc.SetTextForeground(old_fg)
+        pass
 
 class Viewer(EditorPanel, DebugViewer):
     """
@@ -3714,6 +3737,8 @@ class Viewer(EditorPanel, DebugViewer):
         else:
             dc.SetBackground(wx.Brush(self.Editor.GetBackgroundColour()))
             dc.Clear()
+
+        # NOTE Рисуем сетку
         if self.GridBrush is not None and not printing:
             dc.SetPen(wx.TRANSPARENT_PEN)
             dc.SetBrush(self.GridBrush)
@@ -3723,6 +3748,7 @@ class Viewer(EditorPanel, DebugViewer):
             width = int(max(width, xstart * SCROLLBAR_UNIT + window_size[0]) / self.ViewScale[0])
             height = int(max(height, ystart * SCROLLBAR_UNIT + window_size[1]) / self.ViewScale[1])
             dc.DrawRectangle(1, 1, width, height)
+
         if self.PageSize is not None and not printing:
             dc.SetPen(self.PagePen)
             xstart, ystart = self.GetViewStart()

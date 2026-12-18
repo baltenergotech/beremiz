@@ -1202,8 +1202,9 @@ class Connector(DebugDataConsumer, ToolTipProducer):
             if computed_value is not None:
                 self.ComputedValue = computed_value
                 self.SetToolTipText(self.ComputedValue)
-                if len(self.ComputedValue) > 4:
-                    self.ComputedValue = self.ComputedValue[:4] + "..."
+                # TODO - Отладка - ограничение вывода значения
+                if len(self.ComputedValue) > 6:
+                    self.ComputedValue = self.ComputedValue[:6] + "..."
             self.ValueSize = None
             if self.ParentBlock.Visible:
                 self.ParentBlock.Parent.ElementNeedRefresh(self)
@@ -1562,6 +1563,7 @@ class Connector(DebugDataConsumer, ToolTipProducer):
             DrawHighlightedText(dc, self.Name, self.Highlights, xtext, ytext)
 
         if self.Value is not None and not isinstance(self.Value, bool) and self.Value != "undefined":
+            # TODO Вывод значения при отладке
             dc.SetFont(self.ParentBlock.Parent.GetMiniFont())
             dc.SetTextForeground(wx.Colour("purple"))
             if self.ValueSize is None and isinstance(self.ComputedValue, str):
@@ -1804,8 +1806,9 @@ class Wire(Graphic_Element, DebugDataConsumer):
             if computed_value is not None:
                 self.ComputedValue = computed_value
                 self.SetToolTipText(self.ComputedValue)
-                if len(self.ComputedValue) > 4:
-                    self.ComputedValue = self.ComputedValue[:4] + "..."
+                # TODO - Отладка - ограничение вывода значения
+                if len(self.ComputedValue) > 6:
+                    self.ComputedValue = self.ComputedValue[:6] + "..."
             self.ValueSize = None
             if self.StartConnected:
                 self.StartConnected.RefreshValue()
@@ -2770,6 +2773,7 @@ class Wire(Graphic_Element, DebugDataConsumer):
             dc.DrawLine(self.Points[self.SelectedSegment].x - 1, self.Points[self.SelectedSegment].y,
                         self.Points[self.SelectedSegment + 1].x + end, self.Points[self.SelectedSegment + 1].y)
         if self.Value is not None and not isinstance(self.Value, bool) and self.Value != "undefined":
+            # TODO Вывод значения при отладке
             dc.SetFont(self.Parent.GetMiniFont())
             dc.SetTextForeground(wx.Colour("purple"))
             if self.ValueSize is None and isinstance(self.ComputedValue, str):

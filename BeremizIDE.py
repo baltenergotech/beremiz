@@ -365,9 +365,11 @@ class Beremiz(IDEFrame, LocalRuntimeMixin):
                             wx.CallAfter(obj.RefreshStatusToolBar)
                         else:
                             # Postpone call if one of method already running
-                            # can happen because of long method using log, 
+                            # can happen because of long method using log,
                             # itself calling wx.Yield
                             wx.CallLater(50, OnMethod, evt)
+                    #evt.Skip()
+                    pass
                 return OnMethod
             newid = wx.NewIdRef()
             self.Bind(wx.EVT_MENU, OnMethodGen(self, method), id=newid)
@@ -436,7 +438,7 @@ class Beremiz(IDEFrame, LocalRuntimeMixin):
         self.icon = wx.Icon(Bpath("images", "brz.ico"), wx.BITMAP_TYPE_ICO)
 
         IDEFrame.__init__(self, parent, True)
-        
+
         if devmode and logf is None:
             logf = sys.stdout
 
@@ -690,7 +692,7 @@ class Beremiz(IDEFrame, LocalRuntimeMixin):
             self.FileMenu.Enable(wx.ID_CLOSE_ALL, False)
 
     def RefreshRecentProjectsMenu(self):
-        
+
         if self.RecentProjectsMenu.GetMenuItemCount() > 0:
             return
         try:
@@ -835,7 +837,7 @@ class Beremiz(IDEFrame, LocalRuntimeMixin):
         self.Log.flush()
         self.DebugVariablePanel.SetDataProducer(None)
         self.ResetConnectionStatusBar()
-        
+
         # Clear recent project menus
         while self.RecentProjectsMenu.GetMenuItemCount() > 0:
             item = self.RecentProjectsMenu.FindItemByPosition(0)
@@ -878,7 +880,7 @@ class Beremiz(IDEFrame, LocalRuntimeMixin):
                               EncodeFileSystemPath(os.path.dirname(projectpath)))
             self.Config.Flush()
             self.ResetView()
-            
+
             self.CTR = ProjectController()
             self.CTR.SetAppFrame(self, self.Log)
             self.Controler = self.CTR
