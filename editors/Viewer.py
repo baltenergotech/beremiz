@@ -111,11 +111,6 @@ def GetZoomFactor(scaling, level):
     the plain progression is used.
     """
     factor = ZOOM_FACTORS[level]
-<<<<<<< HEAD
-
-=======
-    
->>>>>>> v1.6.2
     # adjust only on zoom greater than 100% when no grid is displayed
     if scaling is not None and factor > 1:
         factor = max(int(scaling[0] * factor) / scaling[0],
@@ -1172,11 +1167,7 @@ class Viewer(EditorPanel, DebugViewer):
         properties = self.Controler.GetProjectProperties(self.Debug)
         scaling = properties["scaling"][self.CurrentLanguage]
         self.Scaling = scaling if scaling[0]>0 and scaling[1]>0 else None
-<<<<<<< HEAD
         # filling rectangle with downscaled brush seems to be
-=======
-        # filling rectangle with downscaled brush seems to be 
->>>>>>> v1.6.2
         # extremely CPU hungry (at least on gtk)
         # so we don't display grid on zoom smaller than 100%
         if self.Scaling and self.ViewScale[0] >= 1 and self.ViewScale[1] >= 1:
@@ -3745,11 +3736,8 @@ class Viewer(EditorPanel, DebugViewer):
         else:
             dc.SetBackground(wx.Brush(self.Editor.GetBackgroundColour()))
             dc.Clear()
-<<<<<<< HEAD
 
         # NOTE Рисуем сетку
-=======
->>>>>>> v1.6.2
         if self.GridBrush is not None and not printing:
             dc.SetPen(wx.TRANSPARENT_PEN)
             dc.SetBrush(self.GridBrush)
