@@ -1825,7 +1825,11 @@ class XMLElementClassLookUp(etree.PythonElementClassLookup):
         if isinstance(element_class, list):
             children = "".join([
                 "%s " % etree.QName(child.tag).localname
+<<<<<<< HEAD
                 # skip comments and processing instructions
+=======
+                # skip comments and processing instructions 
+>>>>>>> v1.6.2
                 # when building the list of child tag names
                 for child in element
                 if isinstance(child.tag, str)])

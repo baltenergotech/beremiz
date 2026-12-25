@@ -690,9 +690,12 @@ class ConfigTreeNode(object):
             child.ClearChildren()
         self.Children = {}
 
+<<<<<<< HEAD
     LoadErrorImpliesUserCheck = \
         _("Note: loading errors are expected when opening projects written for different targets. Check config.\n")
 
+=======
+>>>>>>> v1.6.2
     def LoadXMLParams(self, CTNName=None):
         methode_name = os.path.join(self.CTNPath(CTNName), "methods.py")
         if os.path.isfile(methode_name):
