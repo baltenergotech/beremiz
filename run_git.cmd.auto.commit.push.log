@@ -24,3 +24,35 @@
 2026.12.26 00:38:02 INFO  GIT ADD AUTO COMMIT ... 
 2026.12.26 00:38:02 INFO  •‘’ ˆŒŸ ‹œ‡‚€’…‹Ÿ:           'win10-artam\artamonov' 
 2026.12.26 00:38:02 INFO  COMMITTXT 'The autocommit has been added to '2026.12.26 00:38:02' from 'win10-artam\artamonov'' 
+2026.12.26 00:38:02 WARN  :GITAUTOCOMMITPUSH - ˜€ƒ 2 
+2026.12.26 00:38:02 INFO  GIT AUTO PUSH REMOTE ... 
+2026.12.26 00:38:02 INFO  BRANCH = 'main-spb1' 
+2026.12.26 00:38:05 WARN  :GITAUTOCOMMITPUSH - END 
+2026.12.26 00:38:05 INFO  'run_git.cmd' - ERRORLEVEL '0' 
+2026.12.26 00:38:05 INFO  END: 'run_git.cmd' - OK 
+2026.12.26 00:38:37       ------------------------------------------------------------------------------------------ 
+2026.12.26 00:38:37       START 'run_git.cmd' 
+2026.12.26 00:38:37 INFO  LOG FILE - 'D:\SPB-BET-PLC-DEV\spb-bet-dev-main\spb-bet-dev-beremiz\run_git.cmd.auto.commit.push.log' 
+2026.12.26 00:38:37 INFO  ‘‹“—€‰… „…‘Ÿ’ˆ—… —ˆ‘‹: 22993 
+2026.12.26 00:38:37 INFO  START: 'run_git.cmd' - OK 
+2026.12.26 00:38:37 INFO  DEBUG = '0' 
+2026.12.26 00:38:37 INFO  …†ˆŒ ’‹€„Šˆ - ’Š‹—… 
+2026.12.26 00:38:37 INFO  ’…Š“™…‰ Š€’€‹ƒ: 'D:\SPB-BET-PLC-DEV\spb-bet-dev-main\spb-bet-dev-beremiz' 
+2026.12.26 00:38:37 INFO  ˆ‘Š “’ˆ‹ˆ’ 
+2026.12.26 00:38:37       FOUND ZIPEXE = 'C:\Program Files\7-Zip\7z.exe' 
+2026.12.26 00:38:37       FOUND WGETEXE = 'C:\Windows\wget.exe' 
+2026.12.26 00:38:37       FOUND GITEXE = 'C:\Program Files\Git\cmd\git.exe' 
+2026.12.26 00:38:37       FOUND GHEXE = 'C:\Program Files\GitHub CLI\gh.exe' 
+2026.12.26 00:38:37 TEST  ‚…Š€ ˆ‘“’‘’‚ˆŸ ‚ ’…Š“™…Œ Š€’€‹ƒ… …‡ˆ’ˆŸ 
+2026.12.26 00:38:37 TEST  'D:\SPB-BET-PLC-DEV\spb-bet-dev-main\spb-bet-dev-beremiz' 
+2026.12.26 00:38:37 TEST  ‚…Š€ - OK 
+2026.12.26 00:38:38 INFO  …‡ˆ’ˆ‰ REPONAME: 'spb-bet-dev-beremiz' 
+2026.12.26 00:38:38 INFO  RUN COMMAND 'autocommitpush' ... 
+2026.12.26 00:38:38 INFO  REPONAME: 'spb-bet-dev-beremiz' 
+2026.12.26 00:38:38 INFO  OWNER:    'baltenergotech' 
+2026.12.26 00:38:38 INFO  ˆŒŸ ‹œ‡‚€’…‹Ÿ: 'artamonovvv' 
+2026.12.26 00:38:38 WARN  :GITAUTOCOMMITPUSH - START 
+2026.12.26 00:38:38 WARN  :GITAUTOCOMMITPUSH - ˜€ƒ 1 
+2026.12.26 00:38:38 INFO  GIT ADD AUTO COMMIT ... 
+2026.12.26 00:38:38 INFO  •‘’ ˆŒŸ ‹œ‡‚€’…‹Ÿ:           'win10-artam\artamonov' 
+2026.12.26 00:38:38 INFO  COMMITTXT 'The autocommit has been added to '2026.12.26 00:38:38' from 'win10-artam\artamonov'' 
